@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>CURSO 12 · BINGO</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, Helvetica, sans-serif;
+            background: #f2f4f8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 12px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 42px 42px 36px 36px;
+            box-shadow: 0 20px 35px -8px rgba(0, 20, 30, 0.25);
+            overflow: hidden;
+            padding: 28px 20px 32px 20px;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .titulo-curso {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-align: center;
+            color: #0b1e2e;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 0 #eef3f9;
+        }
+
+        .titulo-curso span {
+            background: #0b1e2e;
+            color: white;
+            padding: 6px 16px 8px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 1.9rem;
+            box-shadow: 0 5px 0 #04131f;
+        }
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        .campo label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1a2e3f;
+            margin-bottom: 6px;
+            margin-left: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 18px 18px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border: 2px solid #dbe1e9;
+            border-radius: 38px;
+            background: #fafcff;
+            outline: none;
+            transition: all 0.15s;
+            color: #102433;
+            text-align: center;
+        }
+
+        .campo input:focus {
+            border-color: #c21e3c;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(194, 30, 60, 0.15);
+        }
+
+        .campo input::placeholder {
+            color: #a6b6c9;
+            font-weight: 400;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* quitar flechas number en móvil (opcional) */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        .boton-calcular {
+            background: #1d3145;
+            border: none;
+            width: 100%;
+            padding: 20px 12px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1.5px;
+            margin: 18px 0 20px 0;
+            box-shadow: 0 8px 0 #0b1722;
+            transition: 0.1s ease;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .boton-calcular:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #0b1722;
+        }
+
+        .resultados {
+            background: #f0f4fa;
+            border-radius: 44px;
+            padding: 24px 16px 22px 16px;
+            margin-top: 8px;
+            border: 2px solid white;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05), 0 8px 0 #cdd6e2;
+        }
+
+        .resultado-item {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .resultado-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .etiqueta {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #233d54;
+            letter-spacing: 2px;
+            background: rgba(255,255,255,0.6);
+            display: inline-block;
+            padding: 4px 24px;
+            border-radius: 40px;
+            margin-bottom: 8px;
+            border: 1px solid white;
+        }
+
+        .valor-grande {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #c11e2b;        /* rojo principal */
+            text-shadow: 3px 3px 0 #ffe0e0;
+            letter-spacing: 1px;
+            word-break: break-word;
+        }
+
+        .minutos-unidad {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #82111e;
+            margin-left: 6px;
+        }
+
+        .nota-division {
+            font-size: 0.8rem;
+            color: #4a6075;
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 400;
+            background: #e4eaf3;
+            padding: 6px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .nota-division i {
+            font-style: normal;
+            background: #bdc9d8;
+            padding: 2px 8px;
+            border-radius: 20px;
+            color: #111;
+        }
+
+        hr {
+            border: 1px solid white;
+            margin: 20px 0 14px 0;
+            opacity: 0.5;
+        }
+
+        /* mensaje de error / advertencia */
+        .aviso {
+            color: #bf3b4c;
+            font-weight: 500;
+            text-align: center;
+            padding: 6px;
+            font-size: 0.95rem;
+        }
+        
+        .redondeo-info {
+            font-size: 0.8rem;
+            color: #2e4b6b;
+            background: #d9e2ef;
+            padding: 3px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Título principal en mayúscula: CURSO 12 -->
+        <div class="titulo-curso">
+            <span>CURSO 12</span>
+        </div>
+
+        <!-- Campos de entrada (3 datos, más distancia al home son 4 en total) -->
+        <div class="campo">
+            <label>⚡ VELOCIDAD ACTUAL (GS)</label>
+            <input type="number" id="velocidad" placeholder="ej. 85" step="any" inputmode="decimal">
+        </div>
+
+        <div class="campo">
+            <label>📍 DISTANCIA AL HOME</label>
+            <input type="number" id="distanciaHome" placeholder="ej. 3.2" step="any" inputmode="decimal">
+        </div>
+
+        <div class="campo">
+            <label>🔋 BATERÍA ACTUAL (minutos)</label>
+            <input type="number" id="bateria" placeholder="minutos restantes" step="any" inputmode="decimal">
+        </div>
+
+        <!-- Botón calcular -->
+        <button class="boton-calcular" id="calcularBtn">CALCULAR</button>
+
+        <!-- Área de resultados (solo bingo y play time) -->
+        <div class="resultados" id="resultadoArea">
+            <div class="resultado-item">
+                <div class="etiqueta">🎯 BINGO</div>
+                <div class="valor-grande" id="bingoValor">—</div>
+            </div>
+
+            <div class="resultado-item">
+                <div class="etiqueta">⏳ PLAY TIME</div>
+                <div class="valor-grande" id="playTimeValor">—</div>
+            </div>
+
+            <!-- pequeña nota de la fórmula y redondeo -->
+            <div class="nota-division">
+                <i>bingo = (distancia) / (velocidad/60) + 50</i>
+            </div>
+            <div class="redondeo-info" id="redondeoInfo">valores redondeados al entero superior ↑</div>
+        </div>
+
+        <!-- Advertencia oculta si hay datos inválidos -->
+        <div id="mensajeError" class="aviso" style="display: none;"></div>
+    </div>
+
+    <script>
+        (function() {
+            const velocidadInput = document.getElementById('velocidad');
+            const distanciaHomeInput = document.getElementById('distanciaHome');
+            const bateriaInput = document.getElementById('bateria');
+            const calcularBtn = document.getElementById('calcularBtn');
+
+            const bingoValorSpan = document.getElementById('bingoValor');
+            const playTimeValorSpan = document.getElementById('playTimeValor');
+            const mensajeErrorDiv = document.getElementById('mensajeError');
+            const redondeoInfo = document.getElementById('redondeoInfo');
+
+            // Función para redondear al entero superior (techo / ceil)
+            function redondearSuperior(valor) {
+                return Math.ceil(valor);
+            }
+
+            function actualizarResultados() {
+                // Ocultar mensaje anterior
+                mensajeErrorDiv.style.display = 'none';
+                mensajeErrorDiv.innerText = '';
+
+                // Leer valores como número (float)
+                const v = parseFloat(velocidadInput.value);
+                const d = parseFloat(distanciaHomeInput.value);
+                const bat = parseFloat(bateriaInput.value);
+
+                // Validar que los 3 estén presentes y sean números válidos
+                if (isNaN(v) || isNaN(d) || isNaN(bat)) {
+                    bingoValorSpan.innerText = '—';
+                    playTimeValorSpan.innerText = '—';
+                    mensajeErrorDiv.style.display = 'block';
+                    mensajeErrorDiv.innerText = '⚠️ Ingresa todos los valores numéricos';
+                    return;
+                }
+
+                // Validar que velocidad no sea 0 (para evitar división entre cero)
+                if (v === 0) {
+                    bingoValorSpan.innerText = '∞';
+                    playTimeValorSpan.innerText = '—';
+                    mensajeErrorDiv.style.display = 'block';
+                    mensajeErrorDiv.innerText = '❌ La velocidad no puede ser 0';
+                    return;
+                }
+
+                // Validar que distancia sea positiva
+                if (d < 0) {
+                    bingoValorSpan.innerText = '—';
+                    playTimeValorSpan.innerText = '—';
+                    mensajeErrorDiv.style.display = 'block';
+                    mensajeErrorDiv.innerText = '❌ La distancia no puede ser negativa';
+                    return;
+                }
+
+                // Fórmula: bingo = distancia_al_home / (velocidad_actual / 60) + 50
+                // velocidad por minuto = v / 60
+                // tiempo = distancia / (v/60) = (distancia * 60) / v
+                const tiempoMinutos = (d * 60) / v;
+                
+                // Cálculo BINGO (valor exacto antes de redondear)
+                const bingoExacto = tiempoMinutos + 50;
+                
+                // Redondear al entero superior (techo)
+                const bingoRedondeado = redondearSuperior(bingoExacto);
+                
+                // Play time = batería actual - bingo (usamos el valor redondeado)
+                // Importante: usamos bingoRedondeado para calcular play time (consistente)
+                const playTimeRedondeado = redondearSuperior(bat - bingoRedondeado);
+                
+                // También podemos calcular play time exacto para referencia (no se muestra)
+                // const playTimeExacto = bat - bingoExacto;
+
+                // Verificar que los valores sean finitos
+                if (!isFinite(bingoRedondeado) || !isFinite(playTimeRedondeado)) {
+                    bingoValorSpan.innerText = '—';
+                    playTimeValorSpan.innerText = '—';
+                    mensajeErrorDiv.style.display = 'block';
+                    mensajeErrorDiv.innerText = '⚠️ El cálculo produjo un valor no válido';
+                    return;
+                }
+
+                // Mostrar los valores redondeados como enteros (sin decimales)
+                bingoValorSpan.innerText = bingoRedondeado + ' min';
+                playTimeValorSpan.innerText = playTimeRedondeado + ' min';
+
+                // Ambos ya son rojos por CSS (.valor-grande)
+                
+                // Mostrar info de redondeo con valores exactos (opcional)
+                if (bingoExacto !== bingoRedondeado) {
+                    redondeoInfo.innerText = `↑ redondeado desde ${bingoExacto.toFixed(2)} min`;
+                } else {
+                    redondeoInfo.innerText = `valor exacto (entero)`;
+                }
+            }
+
+            // Evento principal
+            calcularBtn.addEventListener('click', actualizarResultados);
+
+            // Permitir que al presionar "Enter" en cualquier input también calcule (mejor UX)
+            const inputs = [velocidadInput, distanciaHomeInput, bateriaInput];
+            inputs.forEach(input => {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();  // evita cualquier submit fantasma
+                        actualizarResultados();
+                    }
+                });
+            });
+
+            // Valores de ejemplo para prueba rápida (descomentar si se desea)
+            /*
+            velocidadInput.value = '90';
+            distanciaHomeInput.value = '4.5';
+            bateriaInput.value = '120';
+            actualizarResultados();
+            */
+        })();
+    </script>
+</body>
+</html>
